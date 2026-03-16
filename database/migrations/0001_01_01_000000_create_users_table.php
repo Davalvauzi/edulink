@@ -15,8 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            // Menambahkan role sesuai target pasar EduLink (Admin, Guru, Siswa, Orang Tua)
+            $table->enum('role', ['admin', 'guru', 'siswa'])->default('siswa');
+            $table->enum('grade', ['10', '11', '12'])->nullable()->after('role');
             $table->rememberToken();
             $table->timestamps();
         });
